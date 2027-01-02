@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Views Creative Library</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{background:#f8f7ff;color:#1e1b3a;font-family:system-ui,Arial,sans-serif;line-height:1.5;overflow-x:hidden}
+.blobs{position:fixed;inset:0;z-index:-1;overflow:hidden;background:linear-gradient(160deg,#f5f3ff,#eff6ff,#fdf2f8)}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;animation:drift 18s ease-in-out infinite}
+.o1{width:300px;height:300px;background:#a78bfa;left:-80px;top:8%}
+.o2{width:260px;height:260px;background:#38bdf8;right:-70px;top:34%;animation-delay:3s}
+.o3{width:280px;height:280px;background:#f9a8d4;left:10%;bottom:6%;animation-delay:6s}
+.o4{width:200px;height:200px;background:#fcd34d;right:6%;bottom:22%;animation-delay:9s}
+@keyframes drift{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(40px,-50px) scale(1.15)}}
+
+header{position:relative;overflow:hidden;text-align:center;padding:36px 20px 50px;background:linear-gradient(135deg,#ede9fe,#dbeafe,#fce7f3,#cffafe,#ede9fe);background-size:300% 300%;animation:flow 12s ease infinite}
+@keyframes flow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+header>*{position:relative;z-index:1}
+.bubble{position:absolute;border-radius:50%;opacity:.5;filter:blur(2px);animation:float 9s ease-in-out infinite;z-index:0}
+.b1{width:90px;height:90px;background:#a78bfa;left:6%;top:18%}
+.b2{width:60px;height:60px;background:#22d3ee;right:10%;top:12%;animation-delay:2s}
+.b3{width:110px;height:110px;background:#f9a8d4;right:18%;bottom:6%;animation-delay:4s}
+.b4{width:46px;height:46px;background:#fbbf24;left:16%;bottom:10%;animation-delay:1s}
+@keyframes float{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-22px) scale(1.12)}}
+header>.bubble{position:absolute;z-index:0}
+.logo{display:block;width:240px;max-width:80%;margin:0 auto 10px;animation:pop 1s ease both,bob 5s ease-in-out 1s infinite}
+@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+h1{font-family:Georgia,serif;font-size:32px;background:linear-gradient(90deg,#5b21b6,#2563eb,#db2777,#5b21b6);background-size:250% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:250% center}}
+header p{color:#475569;margin:10px 0 24px}
+
+.btn{display:inline-block;background:linear-gradient(90deg,#7c3aed,#2563eb);color:#fff;padding:13px 26px;border-radius:30px;font-weight:bold;text-decoration:none;margin:4px;animation:glow 2.8s ease-in-out infinite}
+.btn:active{transform:scale(.94)}
+.btn.line{background:rgba(255,255,255,.6);color:#2563eb;border:2px solid #2563eb;animation:none}
+@keyframes glow{0%,100%{box-shadow:0 4px 14px rgba(124,58,237,.35)}50%{box-shadow:0 4px 26px rgba(37,99,235,.65)}}
+h2{text-align:center;font-family:Georgia,serif;color:#5b21b6;margin:40px 16px 16px}
+h2::after{content:"";display:block;width:60px;height:4px;border-radius:4px;margin:8px auto 0;background:linear-gradient(90deg,#7c3aed,#06b6d4,#f472b6)}
+.about{max-width:620px;margin:0 auto;padding:0 20px;text-align:center;color:#475569}
+
+.glass{background:linear-gradient(135deg,rgba(255,255,255,.62),rgba(255,255,255,.2));-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);border:1px solid rgba(255,255,255,.85);box-shadow:0 8px 32px rgba(91,33,182,.14),inset 0 1px 0 rgba(255,255,255,.9)}
+.services{max-width:560px;margin:0 auto;padding:0 14px}
+.price-list{border-radius:24px;padding:6px 22px;position:relative;overflow:hidden}
+.price-list::before{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);animation:sheen 6s ease-in-out infinite}
+@keyframes sheen{0%,60%{left:-60%}100%{left:130%}}
+.row{display:flex;justify-content:space-between;align-items:center;padding:15px 4px;border-bottom:1px solid rgba(124,58,237,.15);position:relative}
+.row:last-child{border-bottom:none}
+.row span{font-weight:bold;color:#2563eb;background:rgba(37,99,235,.1);padding:4px 12px;border-radius:20px;font-size:14px}
+.note{text-align:center;color:#64748b;font-size:13px;margin-top:12px}
+
+.tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:0 12px}
+.tab{cursor:pointer;font:inherit;font-weight:600;font-size:14px;color:#5b21b6;padding:9px 18px;border-radius:30px;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.9);box-shadow:0 4px 14px rgba(91,33,182,.10)}
+.tab.active{background:linear-gradient(90deg,#7c3aed,#2563eb);color:#fff;border-color:transparent}
+
+/* curved photo slider */
+.gallery{display:flex;position:relative;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;max-width:900px;margin:0 auto;padding:30px calc(min(50vw,450px) - 110px) 70px;scrollbar-width:none}
+.gallery::-webkit-scrollbar{display:none}
+.item{flex:0 0 220px;scroll-snap-align:center;position:relative;aspect-ratio:1/1;border-radius:20px;overflow:hidden;cursor:pointer;border:1px solid rgba(255,255,255,.9);box-shadow:0 8px 24px rgba(91,33,182,.2);transition:opacity .35s}
+.item img{width:100%;height:100%;object-fit:cover;display:block}
+.item .cap{position:absolute;left:8px;right:8px;bottom:8px;padding:7px 12px;border-radius:14px;font-size:12.5px;font-weight:600;background:rgba(255,255,255,.65);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.item.hide{display:none}
+.item.out{opacity:0}
+
+.order{text-align:center;padding:8px 24px 32px;background:linear-gradient(135deg,#dbeafe,#ede9fe,#fce7f3,#dbeafe);background-size:300% 300%;animation:flow 14s ease infinite;margin-top:20px}
+.order h2{margin-top:0;padding-top:28px}
+.order p{margin-bottom:18px;color:#475569}
+footer{text-align:center;padding:20px;color:#64748b;font-size:13px}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease}
+.reveal.show{opacity:1;transform:none}
+
+#box{display:none;position:fixed;inset:0;z-index:20;background:rgba(20,16,50,.92);align-items:center;justify-content:center;flex-direction:column;touch-action:pan-y}
+#box.open{display:flex}
+#box img{max-width:92%;max-height:76%;border-radius:18px;animation:pop .35s ease}
+#cap{color:#fff;margin-top:14px;font-weight:600}
+#box button{position:absolute;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.6);background:rgba(255,255,255,.18);color:#fff;font-size:22px}
+#prev{left:10px;top:47%}#next{right:10px;top:47%}#close{top:16px;right:16px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div class="blobs"><span class="blob o1"></span><span class="blob o2"></span><span class="blob o3"></span><span class="blob o4"></span></div>
+
+<header>
+  <span class="bubble b1"></span><span class="bubble b2"></span><span class="bubble b3"></span><span class="bubble b4"></span>
+  <img class="logo" src="logo.png" alt="Views Creative Library logo" onerror="this.style.display='none'">
+  <h1>Views Creative Library</h1>
+  <p>Posters, photo edits and creative designs</p>
+  <a class="btn wa" href="#">Order on WhatsApp</a>
+  <a class="btn line" href="#work">See my work</a>
+</header>
+
+<h2 class="reveal">About me</h2>
+<p class="about reveal">Hi, I am Chikonde Bwalya, a graphic and web designer based in Lusaka, Zambia. I create posters, photo edits, logos and websites that make people stop and look.</p>
+
+<h2 class="reveal">Services</h2>
+<div class="services reveal">
+  <div class="price-list glass">
+    <div class="row"><b>Photo edit</b><span>from K30</span></div>
+    <div class="row"><b>Social media graphic</b><span>from K50</span></div>
+    <div class="row"><b>Flyer</b><span>from K80</span></div>
+    <div class="row"><b>Poster</b><span>from K100</span></div>
+    <div class="row"><b>Logo</b><span>from K150</span></div>
+    <div class="row"><b>Web page</b><span>from K500</span></div>
+  </div>
+</div>
+<p class="note">Final price depends on the job. Message me for a quote.</p>
+
+<h2 id="work" class="reveal">My work</h2>
+<div class="tabs">
+  <button class="tab active" data-f="all">All</button>
+  <button class="tab" data-f="posters">Posters</button>
+  <button class="tab" data-f="edits">Edits</button>
+  <button class="tab" data-f="art">Art</button>
+</div>
+<div class="gallery">
+  <div class="item" data-cat="posters"><img src="Picsart_26-12-22_23-33-38-437.png" alt="Matchday poster"><div class="cap">Matchday poster</div></div>
+  <div class="item" data-cat="posters"><img src="Screenshot_20261224-001310_Google.jpg" alt="Festive Letter gold"><div class="cap">The Festive Letter, gold</div></div>
+  <div class="item" data-cat="art"><img src="Screenshot_20261212-124621_Google.jpg" alt="Music bubbles"><div class="cap">Music bubbles</div></div>
+  <div class="item" data-cat="posters"><img src="Picsart_26-12-23_23-57-50-865.png" alt="Festive Letter"><div class="cap">The Festive Letter</div></div>
+  <div class="item" data-cat="edits"><img src="Screenshot_20261224-230500_Google.jpg" alt="Christmas meme"><div class="cap">Christmas story art</div></div>
+</div>
+
+<div class="order">
+  <h2>Want a design?</h2>
+  <p>Send me your idea and I will bring it to life.</p>
+  <a class="btn wa" href="#">Message me on WhatsApp</a>
+  <a class="btn line" href="https://docs.google.com/forms/d/e/1FAIpQLSdYDulac3mMfrCrWBPnZsZSXn7LEVUQ07K779ISGDekO7aPZA/viewform" target="_blank">Ask a question</a>
+</div>
+
+<footer>Views Creative Library, Lusaka, Zambia</footer>
+
+<div id="box">
+  <button id="close">&#10005;</button>
+  <button id="prev">&#8249;</button>
+  <img alt="">
+  <div id="cap"></div>
+  <button id="next">&#8250;</button>
+</div>
+
+<script>
+var NUMBER = '260771079411';
+document.querySelectorAll('.wa').forEach(function (a) {
+  a.href = 'https://wa.me/' + NUMBER + '?text=' + encodeURIComponent('Hi, I would like to order a design.');
+});
+
+var gallery = document.querySelector('.gallery');
+var items = Array.prototype.slice.call(document.querySelectorAll('.item'));
+
+function curve() {
+  var mid = gallery.scrollLeft + gallery.clientWidth / 2;
+  items.forEach(function (it) {
+    var d = (it.offsetLeft + it.offsetWidth / 2 - mid) / gallery.clientWidth;
+    d = Math.max(-1, Math.min(1, d));
+    it.style.transform = 'perspective(700px) translateZ(' + (-Math.abs(d) * 200) + 'px) rotateY(' + (d * -55) + 'deg)';
+  });
+}
+function centre() {
+  var v = visible();
+  var it = v[Math.floor(v.length / 2)];
+  if (it) gallery.scrollLeft = it.offsetLeft + it.offsetWidth / 2 - gallery.clientWidth / 2;
+  curve();
+}
+gallery.addEventListener('scroll', function () { requestAnimationFrame(curve); }, { passive: true });
+window.addEventListener('resize', curve);
+window.addEventListener('load', centre);
+curve();
+
+document.querySelectorAll('.tab').forEach(function (t) {
+  t.onclick = function () {
+    document.querySelectorAll('.tab').forEach(function (x) { x.classList.remove('active'); });
+    t.classList.add('active');
+    var f = t.getAttribute('data-f');
+    items.forEach(function (it) { it.classList.add('out'); });
+    setTimeout(function () {
+      items.forEach(function (it) {
+        it.classList.toggle('hide', f !== 'all' && it.getAttribute('data-cat') !== f);
+        it.classList.remove('out');
+      });
+      centre();
+    }, 300);
+  };
+});
+
+var box = document.getElementById('box');
+var bigImg = box.querySelector('img');
+var current = 0;
+function visible() { return items.filter(function (i) { return !i.classList.contains('hide'); }); }
+function show(i) {
+  var v = visible();
+  current = (i + v.length) % v.length;
+  bigImg.src = v[current].querySelector('img').src;
+  document.getElementById('cap').textContent = v[current].querySelector('.cap').textContent;
+}
+items.forEach(function (it) {
+  it.onclick = function () { box.classList.add('open'); show(visible().indexOf(it)); };
+});
+document.getElementById('next').onclick = function () { show(current + 1); };
+document.getElementById('prev').onclick = function () { show(current - 1); };
+document.getElementById('close').onclick = function () { box.classList.remove('open'); };
+box.onclick = function (e) { if (e.target === box) box.classList.remove('open'); };
+var sx = 0;
+box.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+box.addEventListener('touchend', function (e) {
+  var dx = e.changedTouches[0].clientX - sx;
+  if (Math.abs(dx) > 50) show(current + (dx < 0 ? 1 : -1));
+}, { passive: true });
+
+var rev = document.querySelectorAll('.reveal');
+if ('IntersectionObserver' in window) {
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  rev.forEach(function (el) { io.observe(el); });
+} else {
+  rev.forEach(function (el) { el.classList.add('show'); });
+}
+</script>
+</body>
+</html>
